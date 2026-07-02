@@ -333,6 +333,63 @@
     "delete": "Supprimer",
     "no_notifications": "Aucune notification pour le moment"
   },
+  "punchItems": {
+    "title": "Liste des Réserves",
+    "description": "Suivi des défauts et réserves",
+    "severity": {
+      "critical": "Critique",
+      "major": "Majeure",
+      "minor": "Mineure"
+    },
+    "status": {
+      "open": "Ouvert",
+      "inProgress": "En Cours",
+      "resolved": "Résolu",
+      "closed": "Fermé"
+    },
+    "fields": {
+      "title": "Titre",
+      "description": "Description",
+      "location": "Emplacement",
+      "dueDate": "Date d'échéance",
+      "assignedTo": "Assigné à",
+      "notes": "Notes"
+    },
+    "actions": {
+      "create": "Ajouter une Réserve",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "confirmDelete": "Êtes-vous sûr de vouloir supprimer cette réserve ?"
+    },
+    "empty": "Aucune réserve trouvée"
+  },
+  "rfis": {
+    "title": "Demandes d'Informations",
+    "description": "Gérer les demandes d'informations",
+    "status": {
+      "draft": "Brouillon",
+      "sent": "Envoyé",
+      "answered": "Répondu",
+      "closed": "Fermé"
+    },
+    "fields": {
+      "number": "Numéro",
+      "subject": "Sujet",
+      "description": "Description",
+      "assignedTo": "Assigné à",
+      "response": "Réponse"
+    },
+    "actions": {
+      "create": "Créer une demande",
+      "submit": "Soumettre",
+      "answer": "Répondre",
+      "close": "Fermer",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "confirmDelete": "Êtes-vous sûr de vouloir supprimer cette demande ?"
+    },
+    "empty": "Aucune demande trouvée"
+  },
   "validation": {
     "email_invalid": "Veuillez entrer une adresse email valide",
     "password_required": "Le mot de passe est requis",

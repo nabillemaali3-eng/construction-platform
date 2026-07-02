@@ -333,6 +333,63 @@
     "delete": "حذف",
     "no_notifications": "لا توجد إشعارات بعد"
   },
+  "punchItems": {
+    "title": "قائمة الملاحظات",
+    "description": "تتبع العيوب وبنود قائمة الملاحظات",
+    "severity": {
+      "critical": "حرج",
+      "major": "رئيسي",
+      "minor": "ثانوي"
+    },
+    "status": {
+      "open": "مفتوح",
+      "inProgress": "قيد التنفيذ",
+      "resolved": "تم الحل",
+      "closed": "مغلق"
+    },
+    "fields": {
+      "title": "العنوان",
+      "description": "الوصف",
+      "location": "الموقع",
+      "dueDate": "تاريخ الاستحقاق",
+      "assignedTo": "مسند إلى",
+      "notes": "ملاحظات"
+    },
+    "actions": {
+      "create": "إضافة بند ملاحظات",
+      "edit": "تعديل",
+      "delete": "حذف",
+      "confirmDelete": "هل أنت متأكد من حذف هذا البند؟"
+    },
+    "empty": "لم يتم العثور على بنود ملاحظات"
+  },
+  "rfis": {
+    "title": "طلبات المعلومات",
+    "description": "إدارة طلبات المعلومات",
+    "status": {
+      "draft": "مسودة",
+      "sent": "مرسل",
+      "answered": "تم الرد",
+      "closed": "مغلق"
+    },
+    "fields": {
+      "number": "الرقم",
+      "subject": "الموضوع",
+      "description": "الوصف",
+      "assignedTo": "مسند إلى",
+      "response": "الرد"
+    },
+    "actions": {
+      "create": "إنشاء طلب معلومات",
+      "submit": "إرسال",
+      "answer": "رد",
+      "close": "إغلاق",
+      "edit": "تعديل",
+      "delete": "حذف",
+      "confirmDelete": "هل أنت متأكد من حذف طلب المعلومات هذا؟"
+    },
+    "empty": "لم يتم العثور على طلبات معلومات"
+  },
   "validation": {
     "email_invalid": "يرجى إدخال بريد إلكتروني صالح",
     "password_required": "كلمة المرور مطلوبة",

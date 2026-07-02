@@ -13,6 +13,8 @@ const navItems = [
   { href: '/dashboard/meetings', label: 'Meetings', icon: '◷' },
   { href: '/dashboard/reports', label: 'Reports', icon: '▤' },
   { href: '/dashboard/approvals', label: 'Approvals', icon: '✓' },
+  { href: '/dashboard/punch-items', label: 'Punch List', icon: '◈' },
+  { href: '/dashboard/rfis', label: 'RFIs', icon: '?' },
 ];
 
 const settingsItems = [

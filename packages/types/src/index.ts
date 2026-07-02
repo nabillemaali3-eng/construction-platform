@@ -301,3 +301,47 @@ export interface Site {
   createdAt: string;
   updatedAt: string;
 }
+
+// ─── PunchItem ─────────────────────────────────────────────────
+
+export type PunchItemSeverity = 'critical' | 'major' | 'minor';
+export type PunchItemStatus = 'open' | 'in_progress' | 'resolved' | 'closed';
+
+export interface PunchItem {
+  id: string;
+  companyId: string;
+  projectId: string;
+  taskId?: string | null;
+  title: string;
+  description?: string | null;
+  severity: PunchItemSeverity;
+  location?: string | null;
+  status: PunchItemStatus;
+  dueDate?: string | null;
+  assignedTo?: string | null;
+  resolvedAt?: string | null;
+  notes?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+// ─── RFI ───────────────────────────────────────────────────────
+
+export type RfiStatus = 'draft' | 'sent' | 'answered' | 'closed';
+
+export interface Rfi {
+  id: string;
+  companyId: string;
+  projectId: string;
+  taskId?: string | null;
+  number: number;
+  subject: string;
+  description?: string | null;
+  status: RfiStatus;
+  requestedBy: string;
+  assignedTo?: string | null;
+  response?: string | null;
+  respondedAt?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
