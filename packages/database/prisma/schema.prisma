@@ -19,6 +19,8 @@ model Company {
   subscriptionPlan   String   @default("free") // free | starter | professional | enterprise
   subscriptionStatus String   @default("trialing") // active | trialing | past_due | canceled
   trialEndsAt        DateTime?
+  stripeCustomerId   String?  @unique
+  stripeSubscriptionId String?
   isActive           Boolean  @default(true)
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
