@@ -24,7 +24,7 @@
   },
   "packageManager": "pnpm@10.34.4",
   "pnpm": {
-    "onlyBuiltDependencies": ["@prisma/client", "@prisma/engines", "prisma", "esbuild"]
+    "onlyBuiltDependencies": ["@prisma/client", "@prisma/engines", "prisma", "esbuild", "electron-winstaller"]
   },
   "engines": {
     "node": ">=20.0.0"

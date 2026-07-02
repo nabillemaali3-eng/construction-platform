@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import { useAuth } from '@/hooks/use-auth';
 import { Button } from '@/components/ui/button';
 import { NotificationBell } from '@/components/notifications/notification-bell';
@@ -32,6 +33,19 @@ const settingsItems = [
 export function Sidebar() {
   const pathname = usePathname();
   const { user, logout } = useAuth();
+  const [hasAdminAccess, setHasAdminAccess] = useState(false);
+
+  useEffect(() => {
+    fetch('/api/v1/auth/me/permissions')
+      .then((r) => r.json())
+      .then((res) => setHasAdminAccess(Array.isArray(res.data) && res.data.includes('admin.access')))
+      .catch(() => {});
+  }, []);
+
+  const allNavItems = [...navItems];
+  if (hasAdminAccess) {
+    allNavItems.push({ href: '/dashboard/admin', label: 'Admin', icon: '⚑' });
+  }
 
   return (
     <aside className="hidden w-64 flex-col border-r bg-card md:flex">
@@ -39,7 +53,7 @@ export function Sidebar() {
         <Link href="/dashboard" className="text-lg font-semibold">ConstructPro</Link>
       </div>
       <nav className="flex-1 space-y-1 p-4">
-        {navItems.map((item) => {
+        {allNavItems.map((item) => {
           const active = pathname === item.href || (item.href !== '/dashboard' && pathname.startsWith(item.href));
           return (
             <Link key={item.href} href={item.href}

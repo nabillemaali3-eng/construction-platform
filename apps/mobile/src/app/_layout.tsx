@@ -1,4 +1,15 @@
-// Mobile app placeholder — React Native setup pending
+import { Slot } from 'expo-router'
+import { StatusBar } from 'expo-status-bar'
+import { SafeAreaProvider } from 'react-native-safe-area-context'
+import { AuthProvider } from '../lib/auth-context'
+
 export default function RootLayout() {
-  return null;
+  return (
+    <SafeAreaProvider>
+      <AuthProvider>
+        <StatusBar style="dark" />
+        <Slot />
+      </AuthProvider>
+    </SafeAreaProvider>
+  )
 }

@@ -6,7 +6,10 @@ import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/components/ui/toast';
+import { PhotoCapture } from '@/components/media/photo-capture';
+import { MediaGallery } from '@/components/media/media-gallery';
 import type { ConcretePour } from '@construction/types';
 
 interface PourFormProps {
@@ -55,6 +58,8 @@ export function PourForm({ projectId, onSave, onCancel, editItem }: PourFormProp
   const [location, setLocation] = useState('');
   const [workability, setWorkability] = useState<string>('S2');
   const [notes, setNotes] = useState('');
+  const [createdId, setCreatedId] = useState<string | null>(null);
+  const [photoRefresh, setPhotoRefresh] = useState(0);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const queryClient = useQueryClient();
   const { addToast } = useToast();
@@ -110,7 +115,8 @@ export function PourForm({ projectId, onSave, onCancel, editItem }: PourFormProp
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['concrete-pours'] });
       addToast(editItem ? 'Pour updated' : 'Pour recorded', 'success');
-      onSave();
+      if (!editItem) setCreatedId('saved');
+      else onSave();
     },
     onError: () => addToast('Failed to save pour', 'error'),
   });
@@ -241,6 +247,19 @@ export function PourForm({ projectId, onSave, onCancel, editItem }: PourFormProp
               className="flex min-h-[80px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm" placeholder="Optional notes" />
           </div>
 
+          {(editItem || createdId) && (
+            <>
+              <Separator className="my-4" />
+              <div className="space-y-3">
+                <Label>Photos</Label>
+                <PhotoCapture
+                  concretePourId={editItem?.id ?? ''}
+                  onPhotoCaptured={() => setPhotoRefresh((n) => n + 1)}
+                />
+                <MediaGallery concretePourId={editItem?.id ?? ''} refreshKey={photoRefresh} />
+              </div>
+            </>
+          )}
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="outline" onClick={onCancel}>Cancel</Button>
             <Button type="submit" disabled={mutation.isPending}>{mutation.isPending ? 'Saving...' : editItem ? 'Update' : 'Record Pour'}</Button>

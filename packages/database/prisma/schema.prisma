@@ -343,18 +343,24 @@ model Attachment {
   mimeType      String
   url           String
   dailyReportId String?
+  punchItemId   String?
+  concretePourId String?
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
   deletedAt     DateTime?
 
-  company     Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  task        Task?       @relation(fields: [taskId], references: [id], onDelete: Cascade)
-  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
-  dailyReport DailyReport? @relation("DailyReportAttachment", fields: [dailyReportId], references: [id], onDelete: Cascade)
+  company      Company      @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  task         Task?        @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dailyReport  DailyReport? @relation("DailyReportAttachment", fields: [dailyReportId], references: [id], onDelete: Cascade)
+  punchItem    PunchItem?   @relation(fields: [punchItemId], references: [id], onDelete: Cascade)
+  concretePour ConcretePour? @relation(fields: [concretePourId], references: [id], onDelete: Cascade)
 
   @@index([companyId])
   @@index([taskId])
   @@index([userId])
+  @@index([punchItemId])
+  @@index([concretePourId])
   @@map("attachments")
 }
 
@@ -533,7 +539,8 @@ model PunchItem {
   company  Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
   project  Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
   task     Task?   @relation(fields: [taskId], references: [id], onDelete: SetNull)
-  assignee User?   @relation("PunchAssignee", fields: [assignedTo], references: [id])
+  assignee    User?        @relation("PunchAssignee", fields: [assignedTo], references: [id])
+  attachments Attachment[]
 
   @@index([companyId])
   @@index([projectId])
@@ -835,6 +842,7 @@ model ConcretePour {
   task         Task?               @relation(fields: [taskId], references: [id], onDelete: SetNull)
   creator      User                @relation("PourCreator", fields: [createdBy], references: [id])
   testSamples  ConcreteTestSample[]
+  attachments Attachment[]
 
   @@index([companyId])
   @@index([projectId])

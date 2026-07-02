@@ -1,6 +1,8 @@
 import { prisma } from '@construction/database';
 
 export const PERMISSIONS = [
+  // Admin
+  'admin.access',
   // General / Company
   'company.manage',
   'company.view',
@@ -60,6 +62,7 @@ export const PERMISSIONS = [
 export type Permission = (typeof PERMISSIONS)[number];
 
 export const PERMISSION_GROUPS: Record<string, Permission[]> = {
+  admin: ['admin.access'],
   general: ['company.manage', 'company.view'],
   users: ['users.invite', 'users.manage', 'users.view'],
   roles: ['roles.manage', 'roles.view'],

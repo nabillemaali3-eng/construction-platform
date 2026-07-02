@@ -6,7 +6,10 @@ import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/components/ui/toast';
+import { PhotoCapture } from '@/components/media/photo-capture';
+import { MediaGallery } from '@/components/media/media-gallery';
 import type { PunchItem, PunchItemSeverity } from '@construction/types';
 
 interface PunchItemFormProps {
@@ -36,6 +39,8 @@ export function PunchItemForm({ projectId, open, onOpenChange, editItem }: Punch
   const [dueDate, setDueDate] = useState('');
   const [assignedTo, setAssignedTo] = useState('');
   const [notes, setNotes] = useState('');
+  const [createdId, setCreatedId] = useState<string | null>(null);
+  const [photoRefresh, setPhotoRefresh] = useState(0);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const queryClient = useQueryClient();
   const { addToast } = useToast();
@@ -59,6 +64,7 @@ export function PunchItemForm({ projectId, open, onOpenChange, editItem }: Punch
         setAssignedTo('');
         setNotes('');
       }
+      setCreatedId(null);
       setErrors({});
     }
   }, [open, editItem]);
@@ -82,10 +88,11 @@ export function PunchItemForm({ projectId, open, onOpenChange, editItem }: Punch
       });
       if (!res.ok) throw new Error();
     },
-    onSuccess: () => {
+    onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: ['punch-items'] });
       addToast(editItem ? 'Punch item updated' : 'Punch item created', 'success');
-      onOpenChange(false);
+      if (!editItem) setCreatedId(variables.title);
+      else onOpenChange(false);
     },
     onError: () => addToast('Failed to save punch item', 'error'),
   });
@@ -105,11 +112,13 @@ export function PunchItemForm({ projectId, open, onOpenChange, editItem }: Punch
     mutation.mutate(result.data);
   }
 
+  const itemId = editItem?.id ?? createdId;
+
   if (!open) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50" onClick={() => onOpenChange(false)}>
-      <div className="w-full max-w-lg rounded-lg border bg-background p-6 shadow-lg" onClick={(e) => e.stopPropagation()}>
+      <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-lg border bg-background p-6 shadow-lg" onClick={(e) => e.stopPropagation()}>
         <h3 className="text-lg font-semibold mb-4">{editItem ? 'Edit Punch Item' : 'Add Punch Item'}</h3>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
@@ -148,6 +157,19 @@ export function PunchItemForm({ projectId, open, onOpenChange, editItem }: Punch
             <textarea id="notes" value={notes} onChange={(e) => setNotes(e.target.value)}
               className="flex min-h-[80px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm" placeholder="Optional notes" />
           </div>
+          {!editItem && !createdId ? null : (
+            <>
+              <Separator className="my-4" />
+              <div className="space-y-3">
+                <Label>Photos</Label>
+                <PhotoCapture
+                  punchItemId={itemId ?? ''}
+                  onPhotoCaptured={() => setPhotoRefresh((n) => n + 1)}
+                />
+                <MediaGallery punchItemId={itemId ?? ''} refreshKey={photoRefresh} />
+              </div>
+            </>
+          )}
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
             <Button type="submit" disabled={mutation.isPending}>{mutation.isPending ? 'Saving...' : editItem ? 'Update' : 'Create'}</Button>

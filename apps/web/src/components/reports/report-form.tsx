@@ -4,7 +4,10 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/components/ui/toast';
+import { PhotoCapture } from '@/components/media/photo-capture';
+import { MediaGallery } from '@/components/media/media-gallery';
 
 interface ReportFormProps {
   projectId: string;
@@ -26,6 +29,8 @@ export function ReportForm({ projectId, onSave, onCancel }: ReportFormProps) {
   const [plannedNextDay, setPlannedNextDay] = useState('');
   const [supervisorNotes, setSupervisorNotes] = useState('');
   const [saving, setSaving] = useState(false);
+  const [createdReportId, setCreatedReportId] = useState<string | null>(null);
+  const [photoRefresh, setPhotoRefresh] = useState(0);
   const { addToast } = useToast();
 
   async function handleSubmit(e: React.FormEvent) {
@@ -53,8 +58,9 @@ export function ReportForm({ projectId, onSave, onCancel }: ReportFormProps) {
         }),
       });
       if (!res.ok) throw new Error();
+      const data = await res.json();
+      setCreatedReportId(data.id);
       addToast('Report created', 'success');
-      onSave();
     } catch {
       addToast('Failed to create report', 'error');
     } finally {
@@ -121,10 +127,28 @@ export function ReportForm({ projectId, onSave, onCancel }: ReportFormProps) {
         <textarea id="supervisorNotes" value={supervisorNotes} onChange={(e) => setSupervisorNotes(e.target.value)}
           className="flex min-h-[80px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm" placeholder="Notes from the supervisor..." />
       </div>
-      <div className="flex justify-end gap-2">
-        <Button type="button" variant="outline" onClick={onCancel}>Cancel</Button>
-        <Button type="submit" disabled={saving || !title.trim()}>{saving ? 'Creating...' : 'Create Report'}</Button>
-      </div>
+      {createdReportId && (
+        <>
+          <Separator className="my-4" />
+          <div className="space-y-3">
+            <Label>Photos</Label>
+            <PhotoCapture
+              dailyReportId={createdReportId}
+              onPhotoCaptured={() => setPhotoRefresh((n) => n + 1)}
+            />
+            <MediaGallery dailyReportId={createdReportId} refreshKey={photoRefresh} />
+          </div>
+          <div className="flex justify-end gap-2 pt-4">
+            <Button type="button" variant="outline" onClick={onCancel}>Close</Button>
+          </div>
+        </>
+      )}
+      {!createdReportId && (
+        <div className="flex justify-end gap-2">
+          <Button type="button" variant="outline" onClick={onCancel}>Cancel</Button>
+          <Button type="submit" disabled={saving || !title.trim()}>{saving ? 'Creating...' : 'Create Report'}</Button>
+        </div>
+      )}
     </form>
   );
 }

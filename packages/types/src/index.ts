@@ -30,6 +30,69 @@ export type NotificationType =
 export type SubscriptionPlan = 'free' | 'starter' | 'professional' | 'enterprise';
 export type SubscriptionStatus = 'active' | 'trialing' | 'past_due' | 'canceled';
 
+// ─── Admin ────────────────────────────────────────────────────
+
+export interface AdminCompany {
+  id: string;
+  name: string;
+  slug: string;
+  logoUrl: string | null;
+  website: string | null;
+  phone: string | null;
+  address: string | null;
+  subscriptionPlan: string;
+  subscriptionStatus: string;
+  trialEndsAt: string | null;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+  _count: {
+    users: number;
+    projects: number;
+    tasks: number;
+  };
+}
+
+export interface PlatformStats {
+  totalCompanies: number;
+  totalUsers: number;
+  totalProjects: number;
+  totalTasks: number;
+  totalActiveCompanies: number;
+  totalTrialingCompanies: number;
+  totalPunchItems: number;
+  totalRfis: number;
+  totalAttachments: number;
+  storageUsedBytes: number;
+  plansBreakdown: {
+    free: number;
+    starter: number;
+    professional: number;
+    enterprise: number;
+  };
+}
+
+export interface CompanyDetail extends AdminCompany {
+  users: Array<{
+    id: string;
+    email: string;
+    firstName: string;
+    lastName: string;
+    jobTitle: string | null;
+    isActive: boolean;
+    lastLoginAt: string | null;
+    role: { name: string; slug: string } | null;
+    createdAt: string;
+  }>;
+  projects: Array<{
+    id: string;
+    name: string;
+    status: string;
+    createdAt: string;
+  }>;
+  subscriptionHistory: never[];
+}
+
 export type Language = 'en' | 'fr' | 'ar';
 
 // ─── Base Entity ──────────────────────────────────────────────
@@ -239,6 +302,8 @@ export interface Attachment {
   mimeType: string;
   url: string;
   dailyReportId?: string | null;
+  punchItemId?: string | null;
+  concretePourId?: string | null;
   createdAt: string;
   updatedAt: string;
   deletedAt?: string | null;
