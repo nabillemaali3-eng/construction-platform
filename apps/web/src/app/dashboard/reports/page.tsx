@@ -42,6 +42,7 @@ export default function AllReportsPage() {
                     {report.creator && ` — ${report.creator.firstName} ${report.creator.lastName}`}
                   </p>
                 </div>
+                <Button variant="ghost" size="sm" onClick={() => window.open(`/api/v1/reports/${report.id}/export`, '_blank')}>PDF</Button>
               </div>
               {report.description && <p className="mt-2 text-sm text-muted-foreground">{report.description}</p>}
             </div>

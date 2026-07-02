@@ -10,8 +10,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@construction/auth": "workspace:*",
     "@construction/api": "workspace:*",
+    "@construction/auth": "workspace:*",
     "@construction/config": "workspace:*",
     "@construction/database": "workspace:*",
     "@construction/hooks": "workspace:*",
@@ -19,11 +19,13 @@
     "@construction/types": "workspace:*",
     "@construction/ui": "workspace:*",
     "@construction/utils": "workspace:*",
+    "@supabase/ssr": "^0.6.1",
+    "@tanstack/react-query": "^5.75.5",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.8",
     "next": "^15.3.2",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "@tanstack/react-query": "^5.75.5",
-    "@supabase/ssr": "^0.6.1",
     "zod": "^3.24.4",
     "zustand": "^5.0.5"
   },
@@ -32,10 +34,10 @@
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
     "autoprefixer": "^10.4.21",
+    "eslint": "^9.0.0",
     "postcss": "^8.5.3",
     "tailwindcss": "^3.4.17",
     "tailwindcss-animate": "^1.0.7",
-    "eslint": "^9.0.0",
     "typescript": "^5.7.3"
   }
 }

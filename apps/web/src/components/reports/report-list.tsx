@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/toast';
 
@@ -45,6 +45,10 @@ export function ReportList({ projectId, refreshKey }: ReportListProps) {
     }
   }
 
+  function handleDownload(id: string) {
+    window.open(`/api/v1/reports/${id}/export`, '_blank');
+  }
+
   if (loading) return <p className="text-muted-foreground">Loading...</p>;
   if (reports.length === 0) return <p className="text-muted-foreground">No reports yet.</p>;
 
@@ -60,7 +64,10 @@ export function ReportList({ projectId, refreshKey }: ReportListProps) {
                 {report.creator && ` — ${report.creator.firstName} ${report.creator.lastName}`}
               </p>
             </div>
-            <Button variant="ghost" size="sm" onClick={() => handleDelete(report.id)}>Delete</Button>
+            <div className="flex gap-1">
+              <Button variant="ghost" size="sm" onClick={() => handleDownload(report.id)}>PDF</Button>
+              <Button variant="ghost" size="sm" onClick={() => handleDelete(report.id)}>Delete</Button>
+            </div>
           </div>
           {report.description && <p className="mt-2 text-sm text-muted-foreground">{report.description}</p>}
           {(report.weather || report.temperature) && (
