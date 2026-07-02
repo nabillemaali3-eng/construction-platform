@@ -1,0 +1,29 @@
+{
+  "name": "@construction/auth",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts",
+    "./server": "./src/server.ts",
+    "./admin": "./src/admin.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.6.1",
+    "@supabase/supabase-js": "^2.49.4"
+  },
+  "peerDependencies": {
+    "next": "^15.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.30",
+    "next": "^15.3.2",
+    "typescript": "^5.7.3"
+  }
+}

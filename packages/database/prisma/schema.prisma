@@ -1,0 +1,475 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Company (multi-tenant) ──────────────────────────────────
+model Company {
+  id                 String   @id @default(uuid())
+  name               String
+  slug               String   @unique
+  logoUrl            String?
+  website            String?
+  phone              String?
+  address            String?
+  subscriptionPlan   String   @default("free") // free | starter | professional | enterprise
+  subscriptionStatus String   @default("trialing") // active | trialing | past_due | canceled
+  trialEndsAt        DateTime?
+  isActive           Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  deletedAt          DateTime?
+
+  users         User[]
+  invitations   Invitation[]
+  roles         Role[]
+  projects      Project[]
+  taskCategories TaskCategory[]
+  tasks         Task[]
+  attachments   Attachment[]
+  approvals     Approval[]
+  notifications Notification[]
+  sites         Site[]
+  dailyReports  DailyReport[]
+  meetings      Meeting[]
+
+  @@map("companies")
+}
+
+// ─── User ────────────────────────────────────────────────────
+enum Language {
+  en
+  fr
+  ar
+}
+
+model User {
+  id               String   @id // matches Supabase Auth user ID (UUID)
+  companyId        String
+  email            String   @unique
+  firstName        String
+  lastName         String
+  phone            String?
+  jobTitle         String?
+  photoUrl         String?
+  roleId           String?
+  preferredLanguage Language @default(en)
+  isActive         Boolean  @default(true)
+  emailVerifiedAt  DateTime?
+  lastLoginAt      DateTime?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  deletedAt        DateTime?
+
+  company       Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  role          Role?         @relation(fields: [roleId], references: [id], onDelete: SetNull)
+  createdUsers  User[]        @relation("UserCreatedBy")
+  createdBy     String?
+  createdInvitations Invitation[] @relation("InvitationCreatedBy")
+
+  // Self-referencing creator (who invited this user)
+  creator       User?         @relation("UserCreatedBy", fields: [createdBy], references: [id])
+
+  managedProjects   Project[]         @relation("ProjectManager")
+  projectMemberships ProjectMember[]
+  createdTasks      Task[]            @relation("TaskCreator")
+  assignedTasks     Task[]            @relation("TaskAssigner")
+  taskAssignments   TaskAssignment[]
+  taskComments      TaskComment[]
+  attachments       Attachment[]
+  approvalsRequested Approval[]       @relation("ApprovalRequester")
+  approvalsApproved  Approval[]       @relation("ApprovalApprover")
+  approvalsRejected  Approval[]       @relation("ApprovalRejecter")
+  notifications     Notification[]
+  dailyReports      DailyReport[]
+  organizedMeetings Meeting[]         @relation("MeetingOrganizer")
+  meetingAttendees  MeetingAttendee[]
+
+  @@index([companyId])
+  @@index([email])
+  @@map("users")
+}
+
+// ─── Role ────────────────────────────────────────────────────
+model Role {
+  id            String   @id @default(uuid())
+  companyId     String
+  name          String
+  slug          String
+  description   String?
+  isSystem      Boolean  @default(false)
+  priorityLevel Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  company     Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  permissions RolePermission[]
+  users       User[]
+  invitations Invitation[]
+
+  @@unique([companyId, slug])
+  @@index([companyId])
+  @@map("roles")
+}
+
+model RolePermission {
+  id         String @id @default(uuid())
+  roleId     String
+  permission String // e.g. "projects.create", "tasks.assign"
+
+  role Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permission])
+  @@map("role_permissions")
+}
+
+// ─── Invitation ──────────────────────────────────────────────
+model Invitation {
+  id        String    @id @default(uuid())
+  companyId String
+  email     String
+  roleId    String?
+  token     String    @unique
+  expiresAt DateTime
+  acceptedAt DateTime?
+  createdBy String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  creator User    @relation("InvitationCreatedBy", fields: [createdBy], references: [id])
+  role    Role?   @relation(fields: [roleId], references: [id], onDelete: SetNull)
+
+  @@index([companyId])
+  @@index([email])
+  @@index([token])
+  @@map("invitations")
+}
+
+// ─── Project ──────────────────────────────────────────────────
+model Project {
+  id               String    @id @default(uuid())
+  companyId        String
+  name             String
+  description      String?
+  location         String?
+  clientName       String?
+  status           String    @default("planning") // planning | in_progress | on_hold | completed | cancelled
+  priority         String    @default("medium") // low | medium | high | critical
+  startDate        DateTime?
+  endDate          DateTime?
+  completedAt      DateTime?
+  budget           Decimal?  @db.Decimal(15, 2)
+  currency         String    @default("MAD")
+  projectManagerId String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  deletedAt        DateTime?
+
+  company       Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  projectManager User?          @relation("ProjectManager", fields: [projectManagerId], references: [id], onDelete: SetNull)
+  members        ProjectMember[]
+  tasks         Task[]
+  sites         Site[]
+  approvals     Approval[]
+  dailyReports  DailyReport[]
+  meetings      Meeting[]
+
+  @@index([companyId])
+  @@index([projectManagerId])
+  @@map("projects")
+}
+
+// ─── Project Member ───────────────────────────────────────────
+model ProjectMember {
+  id        String   @id @default(uuid())
+  projectId String
+  userId    String
+  role      String   @default("member") // member | manager | viewer
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, userId])
+  @@index([projectId])
+  @@index([userId])
+  @@map("project_members")
+}
+
+// ─── Task Category ────────────────────────────────────────────
+model TaskCategory {
+  id          String   @id @default(uuid())
+  companyId   String
+  name        String
+  color       String   @default("#6366f1")
+  icon        String?
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  tasks   Task[]
+
+  @@unique([companyId, name])
+  @@index([companyId])
+  @@map("task_categories")
+}
+
+// ─── Task ─────────────────────────────────────────────────────
+model Task {
+  id                        String    @id @default(uuid())
+  companyId                 String
+  projectId                 String
+  categoryId                String?
+  parentTaskId              String?
+  title                     String
+  description               String?
+  priority                  String    @default("medium") // low | medium | high | critical
+  status                    String    @default("todo") // todo | in_progress | under_review | completed | approved | rejected
+  progressPercentage        Int       @default(0)
+  startDate                 DateTime?
+  dueDate                   DateTime?
+  completedAt               DateTime?
+  estimatedDurationMinutes  Int?
+  actualDurationMinutes     Int?
+  requiresApproval          Boolean   @default(false)
+  location                  String?
+  createdBy                 String
+  assignedBy                String?
+  createdAt                 DateTime  @default(now())
+  updatedAt                 DateTime  @updatedAt
+  deletedAt                 DateTime?
+
+  company    Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  project    Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  category   TaskCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  parentTask Task?         @relation("TaskSubtasks", fields: [parentTaskId], references: [id], onDelete: SetNull)
+  subTasks   Task[]        @relation("TaskSubtasks")
+  creator    User          @relation("TaskCreator", fields: [createdBy], references: [id])
+  assigner   User?         @relation("TaskAssigner", fields: [assignedBy], references: [id])
+  assignees  TaskAssignment[]
+  comments   TaskComment[]
+  attachments Attachment[]
+  approvals  Approval[]
+
+  @@index([companyId])
+  @@index([projectId])
+  @@index([categoryId])
+  @@index([parentTaskId])
+  @@index([createdBy])
+  @@index([status])
+  @@map("tasks")
+}
+
+// ─── Task Assignment ──────────────────────────────────────────
+model TaskAssignment {
+  id        String   @id @default(uuid())
+  taskId    String
+  userId    String
+  createdAt DateTime @default(now())
+
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([taskId, userId])
+  @@index([taskId])
+  @@index([userId])
+  @@map("task_assignments")
+}
+
+// ─── Task Comment ─────────────────────────────────────────────
+model TaskComment {
+  id        String   @id @default(uuid())
+  taskId    String
+  userId    String
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([taskId])
+  @@index([userId])
+  @@map("task_comments")
+}
+
+// ─── Attachment ───────────────────────────────────────────────
+model Attachment {
+  id        String   @id @default(uuid())
+  companyId String
+  taskId    String?
+  projectId String?
+  userId    String
+  fileName      String
+  fileSize      Int
+  mimeType      String
+  url           String
+  dailyReportId String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  deletedAt     DateTime?
+
+  company     Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  task        Task?       @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dailyReport DailyReport? @relation("DailyReportAttachment", fields: [dailyReportId], references: [id], onDelete: Cascade)
+
+  @@index([companyId])
+  @@index([taskId])
+  @@index([userId])
+  @@map("attachments")
+}
+
+// ─── Approval ─────────────────────────────────────────────────
+model Approval {
+  id              String    @id @default(uuid())
+  companyId       String
+  projectId       String
+  taskId          String
+  requestedBy     String
+  status          String    @default("pending") // pending | approved | rejected
+  approvedBy      String?
+  rejectedBy      String?
+  rejectionReason String?
+  note            String?
+  respondedAt     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  task    Task    @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  requester User  @relation("ApprovalRequester", fields: [requestedBy], references: [id])
+  approver User?  @relation("ApprovalApprover", fields: [approvedBy], references: [id])
+  rejecter User?  @relation("ApprovalRejecter", fields: [rejectedBy], references: [id])
+
+  @@index([companyId])
+  @@index([projectId])
+  @@index([taskId])
+  @@index([requestedBy])
+  @@index([status])
+  @@map("approvals")
+}
+
+// ─── Notification ─────────────────────────────────────────────
+model Notification {
+  id        String   @id @default(uuid())
+  companyId String
+  userId    String
+  type      String
+  title     String
+  body      String?
+  data      Json?
+  isRead    Boolean  @default(false)
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([companyId])
+  @@index([userId])
+  @@index([isRead])
+  @@map("notifications")
+}
+
+// ─── Site ─────────────────────────────────────────────────────
+model Site {
+  id          String   @id @default(uuid())
+  companyId   String
+  projectId   String
+  name        String
+  code        String?
+  description String?
+  address     String?
+  geoLat      Float?
+  geoLng      Float?
+  status      String   @default("active")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([companyId])
+  @@index([projectId])
+  @@map("sites")
+}
+
+// ─── Daily Report ─────────────────────────────────────────────
+model DailyReport {
+  id          String   @id @default(uuid())
+  companyId   String
+  projectId   String
+  date        DateTime
+  title       String
+  description String?
+  weather     String?
+  temperature Int?
+  createdBy   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  company     Company    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  project     Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  creator     User       @relation(fields: [createdBy], references: [id])
+  attachments Attachment[] @relation("DailyReportAttachment")
+
+  @@unique([companyId, projectId, date])
+  @@index([companyId])
+  @@index([projectId])
+  @@index([createdBy])
+  @@map("daily_reports")
+}
+
+// ─── Meeting ──────────────────────────────────────────────────
+model Meeting {
+  id             String   @id @default(uuid())
+  companyId      String
+  projectId      String?
+  title          String
+  description    String?
+  meetingDate    DateTime
+  durationMinutes Int?
+  location       String?
+  meetingLink    String?
+  organizerId    String
+  status         String   @default("scheduled") // scheduled | in_progress | completed | cancelled
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  company   Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  project   Project?      @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  organizer User          @relation("MeetingOrganizer", fields: [organizerId], references: [id])
+  attendees MeetingAttendee[]
+
+  @@index([companyId])
+  @@index([projectId])
+  @@index([organizerId])
+  @@map("meetings")
+}
+
+model MeetingAttendee {
+  id        String   @id @default(uuid())
+  meetingId String
+  userId    String
+  status    String   @default("pending") // pending | accepted | declined | tentative
+  createdAt DateTime @default(now())
+
+  meeting Meeting @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([meetingId, userId])
+  @@index([meetingId])
+  @@index([userId])
+  @@map("meeting_attendees")
+}

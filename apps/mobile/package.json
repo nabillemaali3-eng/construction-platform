@@ -1,0 +1,22 @@
+{
+  "name": "@construction/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "echo 'Mobile: run cd apps/mobile && npx expo start'",
+    "lint": "eslint .",
+    "typecheck": "echo 'Mobile typecheck: install react-native deps first'"
+  },
+  "dependencies": {
+    "@construction/api": "workspace:*",
+    "@construction/auth": "workspace:*",
+    "@construction/i18n": "workspace:*",
+    "@construction/types": "workspace:*",
+    "@construction/utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.2",
+    "typescript": "^5.7.3"
+  }
+}
