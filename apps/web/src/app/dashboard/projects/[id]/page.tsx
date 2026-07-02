@@ -232,7 +232,12 @@ export default function ProjectDetailPage() {
         </Card>
       </div>
 
-      <Separator />
+      <div className="flex gap-4 border-b pb-2">
+        <Link href={`/dashboard/projects/${project.id}`} className="text-sm font-medium text-primary border-b-2 border-primary pb-2">Overview</Link>
+        <Link href={`/dashboard/projects/${project.id}/tasks`} className="text-sm text-muted-foreground hover:text-foreground pb-2">Tasks ({project._count.tasks})</Link>
+        <Link href={`/dashboard/projects/${project.id}/sites`} className="text-sm text-muted-foreground hover:text-foreground pb-2">Sites</Link>
+        <Link href={`/dashboard/projects/${project.id}/reports`} className="text-sm text-muted-foreground hover:text-foreground pb-2">Reports</Link>
+      </div>
 
       <ProjectMembers projectId={project.id} />
 

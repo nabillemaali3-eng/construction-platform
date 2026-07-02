@@ -190,6 +190,101 @@ export interface Notification {
   createdAt: string;
 }
 
+// ─── TaskCategory ─────────────────────────────────────────────
+
+export interface TaskCategory {
+  id: string;
+  companyId: string;
+  name: string;
+  color: string;
+  icon?: string | null;
+  sortOrder: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+// ─── TaskAssignment ───────────────────────────────────────────
+
+export interface TaskAssignment {
+  id: string;
+  taskId: string;
+  userId: string;
+  createdAt: string;
+  user?: User | null;
+}
+
+// ─── TaskComment ──────────────────────────────────────────────
+
+export interface TaskComment {
+  id: string;
+  taskId: string;
+  userId: string;
+  content: string;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt?: string | null;
+  user?: User | null;
+}
+
+// ─── Attachment ───────────────────────────────────────────────
+
+export interface Attachment {
+  id: string;
+  companyId: string;
+  taskId?: string | null;
+  projectId?: string | null;
+  userId: string;
+  fileName: string;
+  fileSize: number;
+  mimeType: string;
+  url: string;
+  dailyReportId?: string | null;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt?: string | null;
+}
+
+// ─── DailyReport ──────────────────────────────────────────────
+
+export interface DailyReport {
+  id: string;
+  companyId: string;
+  projectId: string;
+  date: string;
+  title: string;
+  description?: string | null;
+  weather?: string | null;
+  temperature?: number | null;
+  createdBy: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+// ─── Meeting ──────────────────────────────────────────────────
+
+export interface Meeting {
+  id: string;
+  companyId: string;
+  projectId?: string | null;
+  title: string;
+  description?: string | null;
+  meetingDate: string;
+  durationMinutes?: number | null;
+  location?: string | null;
+  meetingLink?: string | null;
+  organizerId: string;
+  status: string;
+  notes?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface MeetingAttendee {
+  id: string;
+  meetingId: string;
+  userId: string;
+}
+
 // ─── Site ─────────────────────────────────────────────────────
 
 export interface Site {

@@ -23,9 +23,35 @@ export const PERMISSIONS = [
   'tasks.view',
   'tasks.assign',
   'tasks.approve',
-  // Reports
+  // Categories
+  'categories.manage',
+  'categories.view',
+  // Comments
+  'comments.create',
+  'comments.manage',
+  // Attachments
+  'attachments.upload',
+  'attachments.view',
+  'attachments.delete',
+  // Sites
+  'sites.create',
+  'sites.edit',
+  'sites.delete',
+  'sites.view',
+  // Daily Reports
+  'reports.create',
+  'reports.edit',
+  'reports.delete',
   'reports.view',
   'reports.export',
+  // Meetings
+  'meetings.create',
+  'meetings.edit',
+  'meetings.delete',
+  'meetings.view',
+  // Notifications
+  'notifications.view',
+  'notifications.manage',
   // Settings
   'settings.access',
   'billing.access',
@@ -39,7 +65,13 @@ export const PERMISSION_GROUPS: Record<string, Permission[]> = {
   roles: ['roles.manage', 'roles.view'],
   projects: ['projects.create', 'projects.edit', 'projects.delete', 'projects.view'],
   tasks: ['tasks.create', 'tasks.edit', 'tasks.delete', 'tasks.view', 'tasks.assign', 'tasks.approve'],
-  reports: ['reports.view', 'reports.export'],
+  categories: ['categories.manage', 'categories.view'],
+  comments: ['comments.create', 'comments.manage'],
+  attachments: ['attachments.upload', 'attachments.view', 'attachments.delete'],
+  sites: ['sites.create', 'sites.edit', 'sites.delete', 'sites.view'],
+  reports: ['reports.create', 'reports.edit', 'reports.delete', 'reports.view', 'reports.export'],
+  meetings: ['meetings.create', 'meetings.edit', 'meetings.delete', 'meetings.view'],
+  notifications: ['notifications.view', 'notifications.manage'],
   settings: ['settings.access', 'billing.access'],
 };
 
