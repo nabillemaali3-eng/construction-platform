@@ -29,6 +29,13 @@ export async function createReport(data: {
   description?: string;
   weather?: string;
   temperature?: number;
+  windSpeed?: string;
+  laborCount?: number;
+  overtimeHours?: number;
+  supervisorNotes?: string;
+  workDone?: string;
+  issuesEncountered?: string;
+  plannedNextDay?: string;
 }): Promise<DailyReport> {
   return prisma.dailyReport.create({
     data: {
@@ -40,6 +47,13 @@ export async function createReport(data: {
       description: data.description,
       weather: data.weather,
       temperature: data.temperature,
+      windSpeed: data.windSpeed,
+      laborCount: data.laborCount,
+      overtimeHours: data.overtimeHours,
+      supervisorNotes: data.supervisorNotes,
+      workDone: data.workDone,
+      issuesEncountered: data.issuesEncountered,
+      plannedNextDay: data.plannedNextDay,
     },
   }) as any;
 }

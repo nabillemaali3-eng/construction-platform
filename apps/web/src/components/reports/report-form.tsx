@@ -18,6 +18,13 @@ export function ReportForm({ projectId, onSave, onCancel }: ReportFormProps) {
   const [description, setDescription] = useState('');
   const [weather, setWeather] = useState('');
   const [temperature, setTemperature] = useState('');
+  const [windSpeed, setWindSpeed] = useState('');
+  const [laborCount, setLaborCount] = useState('');
+  const [overtimeHours, setOvertimeHours] = useState('');
+  const [workDone, setWorkDone] = useState('');
+  const [issuesEncountered, setIssuesEncountered] = useState('');
+  const [plannedNextDay, setPlannedNextDay] = useState('');
+  const [supervisorNotes, setSupervisorNotes] = useState('');
   const [saving, setSaving] = useState(false);
   const { addToast } = useToast();
 
@@ -36,6 +43,13 @@ export function ReportForm({ projectId, onSave, onCancel }: ReportFormProps) {
           description: description.trim() || undefined,
           weather: weather.trim() || undefined,
           temperature: temperature ? parseInt(temperature) : undefined,
+          windSpeed: windSpeed.trim() || undefined,
+          laborCount: laborCount ? parseInt(laborCount) : undefined,
+          overtimeHours: overtimeHours ? parseFloat(overtimeHours) : undefined,
+          workDone: workDone.trim() || undefined,
+          issuesEncountered: issuesEncountered.trim() || undefined,
+          plannedNextDay: plannedNextDay.trim() || undefined,
+          supervisorNotes: supervisorNotes.trim() || undefined,
         }),
       });
       if (!res.ok) throw new Error();
@@ -72,6 +86,40 @@ export function ReportForm({ projectId, onSave, onCancel }: ReportFormProps) {
         <Label htmlFor="desc">Description</Label>
         <textarea id="desc" value={description} onChange={(e) => setDescription(e.target.value)}
           className="flex min-h-[100px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm" placeholder="Describe the day's work..." />
+      </div>
+      <div className="grid grid-cols-3 gap-4">
+        <div className="space-y-2">
+          <Label htmlFor="windSpeed">Wind Speed</Label>
+          <Input id="windSpeed" value={windSpeed} onChange={(e) => setWindSpeed(e.target.value)} placeholder="e.g. 15 km/h" />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="laborCount">Labor Count</Label>
+          <Input id="laborCount" type="number" value={laborCount} onChange={(e) => setLaborCount(e.target.value)} placeholder="e.g. 12" />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="overtimeHours">Overtime Hours</Label>
+          <Input id="overtimeHours" type="number" step="0.5" value={overtimeHours} onChange={(e) => setOvertimeHours(e.target.value)} placeholder="e.g. 2.5" />
+        </div>
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor="workDone">Work Done</Label>
+        <textarea id="workDone" value={workDone} onChange={(e) => setWorkDone(e.target.value)}
+          className="flex min-h-[80px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm" placeholder="What was accomplished today?" />
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor="issuesEncountered">Issues Encountered</Label>
+        <textarea id="issuesEncountered" value={issuesEncountered} onChange={(e) => setIssuesEncountered(e.target.value)}
+          className="flex min-h-[80px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm" placeholder="Any problems or delays?" />
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor="plannedNextDay">Planned for Next Day</Label>
+        <textarea id="plannedNextDay" value={plannedNextDay} onChange={(e) => setPlannedNextDay(e.target.value)}
+          className="flex min-h-[80px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm" placeholder="What's planned for tomorrow?" />
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor="supervisorNotes">Supervisor Notes</Label>
+        <textarea id="supervisorNotes" value={supervisorNotes} onChange={(e) => setSupervisorNotes(e.target.value)}
+          className="flex min-h-[80px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm" placeholder="Notes from the supervisor..." />
       </div>
       <div className="flex justify-end gap-2">
         <Button type="button" variant="outline" onClick={onCancel}>Cancel</Button>

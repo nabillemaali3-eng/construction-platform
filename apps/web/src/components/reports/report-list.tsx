@@ -11,6 +11,13 @@ interface Report {
   weather: string | null;
   temperature: number | null;
   description: string | null;
+  windSpeed: string | null;
+  laborCount: number | null;
+  overtimeHours: number | null;
+  workDone: string | null;
+  issuesEncountered: string | null;
+  plannedNextDay: string | null;
+  supervisorNotes: string | null;
   creator: { id: string; firstName: string; lastName: string } | null;
 }
 
@@ -70,10 +77,25 @@ export function ReportList({ projectId, refreshKey }: ReportListProps) {
             </div>
           </div>
           {report.description && <p className="mt-2 text-sm text-muted-foreground">{report.description}</p>}
-          {(report.weather || report.temperature) && (
+          {(report.weather || report.temperature || report.windSpeed) && (
             <div className="mt-2 flex gap-3 text-xs text-muted-foreground">
               {report.weather && <span>☀️ {report.weather}</span>}
               {report.temperature && <span>🌡️ {report.temperature}°C</span>}
+              {report.windSpeed && <span>💨 {report.windSpeed}</span>}
+            </div>
+          )}
+          {(report.laborCount !== null || report.overtimeHours !== null || report.workDone || report.issuesEncountered || report.plannedNextDay) && (
+            <div className="mt-2 grid grid-cols-2 gap-2 text-xs text-muted-foreground">
+              {(report.laborCount !== null || report.overtimeHours !== null) && (
+                <span>Labor: {report.laborCount ?? '—'} workers, Overtime: {report.overtimeHours ?? '—'}h</span>
+              )}
+              {report.workDone && <span>Work Done: {report.workDone.length > 100 ? report.workDone.slice(0, 100) + '…' : report.workDone}</span>}
+              {report.issuesEncountered && (
+                <span>
+                  Issues: <span className="inline-flex items-center rounded-md bg-red-50 px-1.5 py-0.5 text-xs font-medium text-red-700 ring-1 ring-red-600/20">{report.issuesEncountered.length > 100 ? report.issuesEncountered.slice(0, 100) + '…' : report.issuesEncountered}</span>
+                </span>
+              )}
+              {report.plannedNextDay && <span>Tomorrow: {report.plannedNextDay.length > 100 ? report.plannedNextDay.slice(0, 100) + '…' : report.plannedNextDay}</span>}
             </div>
           )}
         </div>

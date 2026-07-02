@@ -244,7 +244,7 @@ export interface Attachment {
   deletedAt?: string | null;
 }
 
-// ─── DailyReport ──────────────────────────────────────────────
+// ─── DailyReport / Site Diary ──────────────────────────────────
 
 export interface DailyReport {
   id: string;
@@ -255,6 +255,13 @@ export interface DailyReport {
   description?: string | null;
   weather?: string | null;
   temperature?: number | null;
+  windSpeed?: string | null;
+  laborCount?: number | null;
+  overtimeHours?: number | null;
+  supervisorNotes?: string | null;
+  workDone?: string | null;
+  issuesEncountered?: string | null;
+  plannedNextDay?: string | null;
   createdBy: string;
   createdAt: string;
   updatedAt: string;

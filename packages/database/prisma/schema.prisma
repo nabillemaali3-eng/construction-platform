@@ -413,19 +413,27 @@ model Site {
   @@map("sites")
 }
 
-// ─── Daily Report ─────────────────────────────────────────────
+// ─── Daily Report / Site Diary ─────────────────────────────────
 model DailyReport {
-  id          String   @id @default(uuid())
-  companyId   String
-  projectId   String
-  date        DateTime
-  title       String
-  description String?
-  weather     String?
-  temperature Int?
-  createdBy   String
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id               String   @id @default(uuid())
+  companyId        String
+  projectId        String
+  date             DateTime
+  title            String
+  description      String?
+  weather          String?
+  temperature      Int?
+  // Site Diary extensions
+  windSpeed        String?
+  laborCount       Int?
+  overtimeHours    Int?
+  supervisorNotes  String?
+  workDone         String?
+  issuesEncountered String?
+  plannedNextDay   String?
+  createdBy        String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
 
   company     Company    @relation(fields: [companyId], references: [id], onDelete: Cascade)
   project     Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
