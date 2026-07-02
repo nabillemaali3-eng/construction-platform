@@ -16,6 +16,7 @@ const navItems = [
 ];
 
 const settingsItems = [
+  { href: '/dashboard/settings/profile', label: 'Profile' },
   { href: '/dashboard/settings/company', label: 'Company' },
   { href: '/dashboard/settings/roles', label: 'Roles & Permissions' },
   { href: '/dashboard/settings/categories', label: 'Task Categories' },
