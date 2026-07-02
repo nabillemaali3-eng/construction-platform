@@ -397,5 +397,145 @@
     "company_name_min": "Company name must be at least 2 characters",
     "first_name_required": "First name is required",
     "last_name_required": "Last name is required"
+  },
+  "boq": {
+    "title": "Bill of Quantities",
+    "description": "Manage project quantities and variations",
+    "section": "Section",
+    "code": "Code",
+    "unit": "Unit",
+    "quantity": "Quantity",
+    "unitRate": "Unit Rate",
+    "total": "Total",
+    "status": {
+      "approved": "Approved",
+      "revised": "Revised",
+      "pending": "Pending"
+    },
+    "variation": {
+      "title": "Variation",
+      "create": "Add Variation",
+      "deltaQty": "Delta Quantity",
+      "deltaRate": "Delta Rate",
+      "reason": "Reason",
+      "submit": "Submit for Approval",
+      "approve": "Approve",
+      "reject": "Reject"
+    },
+    "actions": {
+      "addItem": "Add Item",
+      "addSection": "Add Section",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "empty": "No BOQ items found"
+  },
+  "materials": {
+    "title": "Materials",
+    "description": "Track material consumption and stock",
+    "category": "Category",
+    "stock": "Stock",
+    "transaction": "Transaction",
+    "unit": "Unit",
+    "quantity": "Quantity",
+    "minStock": "Min Stock Level",
+    "in": "In",
+    "out": "Out",
+    "adjustment": "Adjustment",
+    "return": "Return",
+    "actions": {
+      "addMaterial": "Add Material",
+      "addTransaction": "Add Transaction",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "empty": "No materials found",
+    "lowStock": "Low Stock"
+  },
+  "equipment": {
+    "title": "Equipment & Machinery",
+    "description": "Manage equipment, assignments, and maintenance",
+    "type": "Type",
+    "model": "Model",
+    "serialNo": "Serial No",
+    "plateNo": "Plate No",
+    "status": {
+      "available": "Available",
+      "onSite": "On Site",
+      "maintenance": "Maintenance",
+      "retired": "Retired"
+    },
+    "assignment": "Assignment",
+    "maintenance": "Maintenance",
+    "usageLog": "Usage Log",
+    "hours": "Hours",
+    "fuelUsed": "Fuel Used",
+    "meterReading": "Meter Reading",
+    "actions": {
+      "addEquipment": "Add Equipment",
+      "assign": "Assign to Project",
+      "logMaintenance": "Log Maintenance",
+      "logUsage": "Log Usage",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "empty": "No equipment found"
+  },
+  "concrete": {
+    "title": "Concrete Pours",
+    "description": "Record concrete pours and test samples",
+    "pour": "Pour Record",
+    "grade": "Grade",
+    "volume": "Volume (m³)",
+    "slump": "Slump (mm)",
+    "supplier": "Supplier",
+    "truckCount": "Trucks",
+    "pumpUsed": "Pump Used",
+    "testSample": "Test Sample",
+    "testAgeDays": "Age (days)",
+    "result": "Result (MPa)",
+    "passed": "Passed",
+    "laboratory": "Laboratory",
+    "certificate": "Certificate",
+    "actions": {
+      "recordPour": "Record Pour",
+      "addSample": "Add Test Sample",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "empty": "No pour records found"
+  },
+  "drawings": {
+    "title": "Drawing Revisions",
+    "description": "Manage drawings and revisions",
+    "discipline": "Discipline",
+    "number": "Drawing No",
+    "revision": "Revision",
+    "fileUrl": "File URL",
+    "status": {
+      "draft": "Draft",
+      "issued": "Issued for Construction",
+      "revised": "Revised",
+      "superseded": "Superseded",
+      "approved": "Approved"
+    },
+    "actions": {
+      "addDrawing": "Add Drawing",
+      "uploadRevision": "Upload Revision",
+      "approve": "Approve",
+      "reject": "Reject",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "empty": "No drawings found"
+  },
+  "aiReports": {
+    "title": "AI Progress Report",
+    "generate": "Generate AI Report",
+    "generating": "Generating...",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "success": "Report generated successfully",
+    "error": "Failed to generate report"
   }
 }

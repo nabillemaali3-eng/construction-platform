@@ -352,3 +352,224 @@ export interface Rfi {
   createdAt: string;
   updatedAt: string;
 }
+
+// ─── BOQ ───────────────────────────────────────────────────────
+
+export interface BoqSection {
+  id: string;
+  companyId: string;
+  name: string;
+  sortOrder: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface BoqItem {
+  id: string;
+  companyId: string;
+  projectId: string;
+  sectionId: string;
+  code: string;
+  description: string;
+  unit: string;
+  quantity: number;
+  unitRate: number;
+  total: number;
+  currency: string;
+  status: string;
+  taskId?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface BoqVariation {
+  id: string;
+  boqItemId: string;
+  variationNumber: number;
+  description: string;
+  deltaQuantity: number;
+  deltaUnitRate: number;
+  reason?: string | null;
+  status: string;
+  requestedBy: string;
+  approvedBy?: string | null;
+  approvedAt?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+// ─── Material ──────────────────────────────────────────────────
+
+export interface Material {
+  id: string;
+  companyId: string;
+  name: string;
+  category?: string | null;
+  unit: string;
+  unitPrice?: number | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface MaterialStock {
+  id: string;
+  materialId: string;
+  projectId: string;
+  quantity: number;
+  minStockLevel?: number | null;
+  location?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface MaterialTransaction {
+  id: string;
+  stockId: string;
+  type: string;
+  quantity: number;
+  unitPrice?: number | null;
+  reference?: string | null;
+  description?: string | null;
+  performedBy: string;
+  performedAt: string;
+  linkedTaskId?: string | null;
+  linkedPourId?: string | null;
+  createdAt: string;
+}
+
+// ─── Equipment ─────────────────────────────────────────────────
+
+export interface Equipment {
+  id: string;
+  companyId: string;
+  name: string;
+  type: string;
+  model?: string | null;
+  serialNo?: string | null;
+  plateNo?: string | null;
+  status: string;
+  year?: number | null;
+  fuelType?: string | null;
+  capacity?: string | null;
+  photoUrl?: string | null;
+  notes?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface EquipmentAssignment {
+  id: string;
+  equipmentId: string;
+  projectId: string;
+  startDate: string;
+  endDate?: string | null;
+  operatorId?: string | null;
+  hourlyRate?: number | null;
+  notes?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface EquipmentMaintenance {
+  id: string;
+  equipmentId: string;
+  type: string;
+  scheduledDate: string;
+  completedDate?: string | null;
+  description: string;
+  cost?: number | null;
+  performedBy?: string | null;
+  nextDueDate?: string | null;
+  status: string;
+  notes?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface EquipmentUsageLog {
+  id: string;
+  equipmentId: string;
+  assignmentId?: string | null;
+  date: string;
+  hours: number;
+  fuelUsed?: number | null;
+  meterReading?: number | null;
+  operatorId?: string | null;
+  notes?: string | null;
+  createdAt: string;
+}
+
+// ─── Concrete Pour ─────────────────────────────────────────────
+
+export interface ConcretePour {
+  id: string;
+  companyId: string;
+  projectId: string;
+  siteId?: string | null;
+  taskId?: string | null;
+  date: string;
+  startTime: string;
+  endTime?: string | null;
+  volume: number;
+  grade: string;
+  slump?: number | null;
+  concreteTemp?: number | null;
+  airTemp?: number | null;
+  supplier: string;
+  truckCount?: number | null;
+  pumpUsed: boolean;
+  location?: string | null;
+  workability?: string | null;
+  status: string;
+  notes?: string | null;
+  createdBy: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ConcreteTestSample {
+  id: string;
+  pourId: string;
+  sampleNumber: number;
+  takenAt: string;
+  curedBy?: string | null;
+  testAgeDays: number;
+  testedAt?: string | null;
+  result?: number | null;
+  passed?: boolean | null;
+  laboratory?: string | null;
+  certificateUrl?: string | null;
+  notes?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+// ─── Drawing ───────────────────────────────────────────────────
+
+export interface Drawing {
+  id: string;
+  companyId: string;
+  projectId: string;
+  discipline: string;
+  number: string;
+  title: string;
+  status: string;
+  currentRevision: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface DrawingRevision {
+  id: string;
+  drawingId: string;
+  revision: number;
+  date: string;
+  description: string;
+  fileUrl: string;
+  fileSize?: number | null;
+  uploadedBy: string;
+  approvedBy?: string | null;
+  status: string;
+  comments?: string | null;
+  createdAt: string;
+}

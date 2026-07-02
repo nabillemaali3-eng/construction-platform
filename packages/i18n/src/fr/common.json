@@ -397,5 +397,145 @@
     "company_name_min": "Le nom de l'entreprise doit contenir au moins 2 caractères",
     "first_name_required": "Le prénom est requis",
     "last_name_required": "Le nom est requis"
+  },
+  "boq": {
+    "title": "Avant-métré",
+    "description": "Gérer les quantités et variations du projet",
+    "section": "Section",
+    "code": "Code",
+    "unit": "Unité",
+    "quantity": "Quantité",
+    "unitRate": "Prix unitaire",
+    "total": "Total",
+    "status": {
+      "approved": "Approuvé",
+      "revised": "Révisé",
+      "pending": "En attente"
+    },
+    "variation": {
+      "title": "Variation",
+      "create": "Ajouter une variation",
+      "deltaQty": "Quantité delta",
+      "deltaRate": "Taux delta",
+      "reason": "Motif",
+      "submit": "Soumettre pour approbation",
+      "approve": "Approuver",
+      "reject": "Rejeter"
+    },
+    "actions": {
+      "addItem": "Ajouter un article",
+      "addSection": "Ajouter une section",
+      "edit": "Modifier",
+      "delete": "Supprimer"
+    },
+    "empty": "Aucun article d'avant-métré trouvé"
+  },
+  "materials": {
+    "title": "Matériaux",
+    "description": "Suivre la consommation et le stock des matériaux",
+    "category": "Catégorie",
+    "stock": "Stock",
+    "transaction": "Transaction",
+    "unit": "Unité",
+    "quantity": "Quantité",
+    "minStock": "Stock minimum",
+    "in": "Entrée",
+    "out": "Sortie",
+    "adjustment": "Ajustement",
+    "return": "Retour",
+    "actions": {
+      "addMaterial": "Ajouter un matériau",
+      "addTransaction": "Ajouter une transaction",
+      "edit": "Modifier",
+      "delete": "Supprimer"
+    },
+    "empty": "Aucun matériau trouvé",
+    "lowStock": "Stock faible"
+  },
+  "equipment": {
+    "title": "Équipement etMachinerie",
+    "description": "Gérer l'équipement, les affectations et la maintenance",
+    "type": "Type",
+    "model": "Modèle",
+    "serialNo": "N° de série",
+    "plateNo": "N° de plaque",
+    "status": {
+      "available": "Disponible",
+      "onSite": "Sur le chantier",
+      "maintenance": "En maintenance",
+      "retired": "Retiré"
+    },
+    "assignment": "Affectation",
+    "maintenance": "Maintenance",
+    "usageLog": "Journal d'utilisation",
+    "hours": "Heures",
+    "fuelUsed": "Carburant utilisé",
+    "meterReading": "Lecture du compteur",
+    "actions": {
+      "addEquipment": "Ajouter un équipement",
+      "assign": "Affecter au projet",
+      "logMaintenance": "Enregistrer la maintenance",
+      "logUsage": "Enregistrer l'utilisation",
+      "edit": "Modifier",
+      "delete": "Supprimer"
+    },
+    "empty": "Aucun équipement trouvé"
+  },
+  "concrete": {
+    "title": "Coulages de béton",
+    "description": "Enregistrer les coulages de béton et les échantillons d'essai",
+    "pour": "Enregistrement de coulage",
+    "grade": "Classe",
+    "volume": "Volume (m³)",
+    "slump": "Affaissement (mm)",
+    "supplier": "Fournisseur",
+    "truckCount": "Camions",
+    "pumpUsed": "Pompe utilisée",
+    "testSample": "Échantillon d'essai",
+    "testAgeDays": "Âge (jours)",
+    "result": "Résultat (MPa)",
+    "passed": "Réussi",
+    "laboratory": "Laboratoire",
+    "certificate": "Certificat",
+    "actions": {
+      "recordPour": "Enregistrer un coulage",
+      "addSample": "Ajouter un échantillon",
+      "edit": "Modifier",
+      "delete": "Supprimer"
+    },
+    "empty": "Aucun enregistrement de coulage trouvé"
+  },
+  "drawings": {
+    "title": "Révisions de plans",
+    "description": "Gérer les plans et leurs révisions",
+    "discipline": "Discipline",
+    "number": "N° de plan",
+    "revision": "Révision",
+    "fileUrl": "URL du fichier",
+    "status": {
+      "draft": "Brouillon",
+      "issued": "Émis pour construction",
+      "revised": "Révisé",
+      "superseded": "Remplacé",
+      "approved": "Approuvé"
+    },
+    "actions": {
+      "addDrawing": "Ajouter un plan",
+      "uploadRevision": "Télécharger une révision",
+      "approve": "Approuver",
+      "reject": "Rejeter",
+      "edit": "Modifier",
+      "delete": "Supprimer"
+    },
+    "empty": "Aucun plan trouvé"
+  },
+  "aiReports": {
+    "title": "Rapport IA de progression",
+    "generate": "Générer un rapport IA",
+    "generating": "Génération...",
+    "startDate": "Date de début",
+    "endDate": "Date de fin",
+    "success": "Rapport généré avec succès",
+    "error": "Échec de la génération du rapport"
   }
 }

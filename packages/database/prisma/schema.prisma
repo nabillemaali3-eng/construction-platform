@@ -38,6 +38,12 @@ model Company {
   meetings      Meeting[]
   punchItems     PunchItem[]
   rfis           Rfi[]
+  boqSections    BoqSection[]
+  boqItems       BoqItem[]
+  materials      Material[]
+  equipment      Equipment[]
+  concretePours  ConcretePour[]
+  drawings       Drawing[]
 
   @@map("companies")
 }
@@ -93,6 +99,14 @@ model User {
   punchAssignments  PunchItem[]        @relation("PunchAssignee")
   rfiRequests       Rfi[]              @relation("RfiRequester")
   rfiResponses      Rfi[]              @relation("RfiResponder")
+  boqVariationsRequested  BoqVariation[] @relation("BoqVariationRequester")
+  boqVariationsApproved   BoqVariation[] @relation("BoqVariationApprover")
+  materialTransactions    MaterialTransaction[]
+  equipmentOperators     EquipmentAssignment[] @relation("EquipmentOperator")
+  equipmentUsageOperators EquipmentUsageLog[] @relation("UsageOperator")
+  concretePoursCreated   ConcretePour[] @relation("PourCreator")
+  drawingRevisionsUploaded  DrawingRevision[] @relation("RevisionUploader")
+  drawingRevisionsApproved DrawingRevision[] @relation("RevisionApprover")
 
   @@index([companyId])
   @@index([email])
@@ -185,6 +199,11 @@ model Project {
   meetings      Meeting[]
   punchItems     PunchItem[]
   rfis           Rfi[]
+  boqItems       BoqItem[]
+  materialStocks MaterialStock[]
+  equipmentAssignments EquipmentAssignment[]
+  concretePours  ConcretePour[]
+  drawings       Drawing[]
 
   @@index([companyId])
   @@index([projectManagerId])
@@ -253,8 +272,8 @@ model Task {
   updatedAt                 DateTime  @updatedAt
   deletedAt                 DateTime?
 
-  company    Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  project    Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
   category   TaskCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   parentTask Task?         @relation("TaskSubtasks", fields: [parentTaskId], references: [id], onDelete: SetNull)
   subTasks   Task[]        @relation("TaskSubtasks")
@@ -264,8 +283,10 @@ model Task {
   comments   TaskComment[]
   attachments Attachment[]
   approvals  Approval[]
-  punchItems  PunchItem[]
-  rfis        Rfi[]
+  punchItems     PunchItem[]
+  rfis           Rfi[]
+  boqItems       BoqItem[]
+  concretePours  ConcretePour[]
 
   @@index([companyId])
   @@index([projectId])
@@ -407,6 +428,7 @@ model Site {
 
   company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
   project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  concretePours ConcretePour[]
 
   @@index([companyId])
   @@index([projectId])
@@ -548,4 +570,345 @@ model Rfi {
   @@index([requestedBy])
   @@index([status])
   @@map("rfis")
+}
+
+// ─── BOQ Section ───────────────────────────────────────────────
+model BoqSection {
+  id        String   @id @default(uuid())
+  companyId String
+  name      String
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  company Company    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  items   BoqItem[]
+
+  @@index([companyId])
+  @@map("boq_sections")
+}
+
+// ─── BOQ Item ──────────────────────────────────────────────────
+model BoqItem {
+  id          String   @id @default(uuid())
+  companyId   String
+  projectId   String
+  sectionId   String
+  code        String
+  description String
+  unit        String   // m³, kg, ton, unit, lm, day, etc.
+  quantity    Decimal  @db.Decimal(15, 2)
+  unitRate    Decimal  @db.Decimal(15, 2)
+  total       Decimal  @db.Decimal(15, 2)
+  currency    String   @default("MAD")
+  status      String   @default("approved") // approved | revised | pending
+  taskId      String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  company  Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  project  Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  section  BoqSection    @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  task     Task?         @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  variations BoqVariation[]
+
+  @@index([companyId])
+  @@index([projectId])
+  @@index([sectionId])
+  @@map("boq_items")
+}
+
+// ─── BOQ Variation ─────────────────────────────────────────────
+model BoqVariation {
+  id               String    @id @default(uuid())
+  boqItemId        String
+  variationNumber  Int
+  description      String
+  deltaQuantity    Decimal   @db.Decimal(15, 2)
+  deltaUnitRate    Decimal   @db.Decimal(15, 2)
+  reason           String?
+  status           String    @default("draft") // draft | submitted | approved | rejected
+  requestedBy      String
+  approvedBy       String?
+  approvedAt       DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  boqItem   BoqItem @relation(fields: [boqItemId], references: [id], onDelete: Cascade)
+  requester User    @relation("BoqVariationRequester", fields: [requestedBy], references: [id])
+  approver  User?   @relation("BoqVariationApprover", fields: [approvedBy], references: [id])
+
+  @@index([boqItemId])
+  @@index([status])
+  @@map("boq_variations")
+}
+
+// ─── Material ──────────────────────────────────────────────────
+model Material {
+  id          String   @id @default(uuid())
+  companyId   String
+  name        String
+  category    String?  // aggregates, steel, cement, finishing, etc.
+  unit        String   // m³, kg, ton, unit, lm
+  unitPrice   Decimal? @db.Decimal(15, 2)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  company Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  stocks  MaterialStock[]
+
+  @@unique([companyId, name])
+  @@index([companyId])
+  @@map("materials")
+}
+
+// ─── Material Stock ────────────────────────────────────────────
+model MaterialStock {
+  id            String   @id @default(uuid())
+  materialId    String
+  projectId     String
+  quantity      Decimal  @db.Decimal(15, 2)
+  minStockLevel Decimal? @db.Decimal(15, 2)
+  location      String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  material     Material              @relation(fields: [materialId], references: [id], onDelete: Cascade)
+  project      Project               @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  transactions MaterialTransaction[]
+
+  @@unique([materialId, projectId])
+  @@index([materialId])
+  @@index([projectId])
+  @@map("material_stocks")
+}
+
+// ─── Material Transaction ──────────────────────────────────────
+model MaterialTransaction {
+  id            String            @id @default(uuid())
+  stockId       String
+  type          String            // in | out | adjustment | return
+  quantity      Decimal           @db.Decimal(15, 2)
+  unitPrice     Decimal?          @db.Decimal(15, 2)
+  reference     String?           // PO#, invoice#, task#, pour#
+  description   String?
+  performedBy   String
+  performedAt   DateTime          @default(now())
+  linkedTaskId  String?
+  linkedPourId  String?
+  createdAt     DateTime          @default(now())
+
+  stock    MaterialStock @relation(fields: [stockId], references: [id], onDelete: Cascade)
+  performer User         @relation(fields: [performedBy], references: [id])
+
+  @@index([stockId])
+  @@index([linkedTaskId])
+  @@index([linkedPourId])
+  @@map("material_transactions")
+}
+
+// ─── Equipment ─────────────────────────────────────────────────
+model Equipment {
+  id         String   @id @default(uuid())
+  companyId  String
+  name       String
+  type       String   // excavator | crane | mixer | dump_truck | generator | pump | roller | other
+  model      String?
+  serialNo   String?
+  plateNo    String?
+  status     String   @default("available") // available | on_site | maintenance | retired
+  year       Int?
+  fuelType   String?
+  capacity   String?
+  photoUrl   String?
+  notes      String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  company     Company                @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  assignments EquipmentAssignment[]
+  maintenance EquipmentMaintenance[]
+  usageLogs   EquipmentUsageLog[]
+
+  @@index([companyId])
+  @@index([status])
+  @@map("equipment")
+}
+
+// ─── Equipment Assignment ──────────────────────────────────────
+model EquipmentAssignment {
+  id           String   @id @default(uuid())
+  equipmentId  String
+  projectId    String
+  startDate    DateTime
+  endDate      DateTime?
+  operatorId   String?
+  hourlyRate   Decimal? @db.Decimal(10, 2)
+  notes        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  equipment Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+  project   Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  operator  User?     @relation("EquipmentOperator", fields: [operatorId], references: [id])
+  usageLogs EquipmentUsageLog[]
+
+  @@index([equipmentId])
+  @@index([projectId])
+  @@map("equipment_assignments")
+}
+
+// ─── Equipment Maintenance ─────────────────────────────────────
+model EquipmentMaintenance {
+  id            String    @id @default(uuid())
+  equipmentId   String
+  type          String    // routine | repair | inspection | insurance
+  scheduledDate DateTime
+  completedDate DateTime?
+  description   String
+  cost          Decimal?  @db.Decimal(12, 2)
+  performedBy   String?
+  nextDueDate   DateTime?
+  status        String    @default("scheduled") // scheduled | in_progress | completed | cancelled
+  notes         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  equipment Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+
+  @@index([equipmentId])
+  @@index([status])
+  @@map("equipment_maintenance")
+}
+
+// ─── Equipment Usage Log ───────────────────────────────────────
+model EquipmentUsageLog {
+  id           String   @id @default(uuid())
+  equipmentId  String
+  assignmentId String?
+  date         DateTime
+  hours        Decimal  @db.Decimal(8, 2)
+  fuelUsed     Decimal? @db.Decimal(10, 2)
+  meterReading Int?
+  operatorId   String?
+  notes        String?
+  createdAt    DateTime @default(now())
+
+  equipment  Equipment            @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+  assignment EquipmentAssignment? @relation(fields: [assignmentId], references: [id], onDelete: SetNull)
+  operator   User?                @relation("UsageOperator", fields: [operatorId], references: [id])
+
+  @@index([equipmentId])
+  @@index([assignmentId])
+  @@map("equipment_usage_logs")
+}
+
+// ─── Concrete Pour ─────────────────────────────────────────────
+model ConcretePour {
+  id             String    @id @default(uuid())
+  companyId      String
+  projectId      String
+  siteId         String?
+  taskId         String?
+  date           DateTime
+  startTime      DateTime
+  endTime        DateTime?
+  volume         Decimal   @db.Decimal(10, 2) // m³
+  grade          String    // C25/30, C30/37, etc.
+  slump          Int?
+  concreteTemp   Decimal?  @db.Decimal(5, 1)
+  airTemp        Int?
+  supplier       String
+  truckCount     Int?
+  pumpUsed       Boolean   @default(false)
+  location       String?
+  workability    String?   // S3, S4, etc.
+  status         String    @default("completed") // planned | in_progress | completed | cancelled
+  notes          String?
+  createdBy      String
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  company      Company             @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  project      Project             @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  site         Site?               @relation(fields: [siteId], references: [id], onDelete: SetNull)
+  task         Task?               @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  creator      User                @relation("PourCreator", fields: [createdBy], references: [id])
+  testSamples  ConcreteTestSample[]
+
+  @@index([companyId])
+  @@index([projectId])
+  @@index([siteId])
+  @@map("concrete_pours")
+}
+
+// ─── Concrete Test Sample ──────────────────────────────────────
+model ConcreteTestSample {
+  id            String    @id @default(uuid())
+  pourId        String
+  sampleNumber  Int
+  takenAt       DateTime
+  curedBy       String?   // standard | accelerated
+  testAgeDays   Int       // 7, 14, 28
+  testedAt      DateTime?
+  result        Decimal?  @db.Decimal(7, 2) // MPa
+  passed        Boolean?
+  laboratory    String?
+  certificateUrl String?
+  notes         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  pour ConcretePour @relation(fields: [pourId], references: [id], onDelete: Cascade)
+
+  @@unique([pourId, sampleNumber, testAgeDays])
+  @@index([pourId])
+  @@map("concrete_test_samples")
+}
+
+// ─── Drawing ───────────────────────────────────────────────────
+model Drawing {
+  id              String   @id @default(uuid())
+  companyId       String
+  projectId       String
+  discipline      String   // architectural | structural | civil | mechanical | electrical | plumbing | other
+  number          String
+  title           String
+  status          String   @default("draft") // draft | issued_for_construction | revised | superseded | approved
+  currentRevision Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  company   Company           @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  project   Project           @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  revisions DrawingRevision[]
+
+  @@unique([companyId, projectId, discipline, number])
+  @@index([companyId])
+  @@index([projectId])
+  @@index([discipline])
+  @@map("drawings")
+}
+
+// ─── Drawing Revision ──────────────────────────────────────────
+model DrawingRevision {
+  id          String   @id @default(uuid())
+  drawingId   String
+  revision    Int
+  date        DateTime
+  description String
+  fileUrl     String
+  fileSize    Int?
+  uploadedBy  String
+  approvedBy  String?
+  status      String   @default("pending") // pending | approved | rejected
+  comments    String?
+  createdAt   DateTime @default(now())
+
+  drawing  Drawing @relation(fields: [drawingId], references: [id], onDelete: Cascade)
+  uploader User    @relation("RevisionUploader", fields: [uploadedBy], references: [id])
+  approver User?   @relation("RevisionApprover", fields: [approvedBy], references: [id])
+
+  @@index([drawingId])
+  @@map("drawing_revisions")
 }

@@ -15,6 +15,11 @@ const navItems = [
   { href: '/dashboard/approvals', label: 'Approvals', icon: '✓' },
   { href: '/dashboard/punch-items', label: 'Punch List', icon: '◈' },
   { href: '/dashboard/rfis', label: 'RFIs', icon: '?' },
+  { href: '/dashboard/boq', label: 'BOQ', icon: '≡' },
+  { href: '/dashboard/materials', label: 'Materials', icon: '⊞' },
+  { href: '/dashboard/equipment', label: 'Equipment', icon: '⚙' },
+  { href: '/dashboard/concrete', label: 'Concrete', icon: '▣' },
+  { href: '/dashboard/drawings', label: 'Drawings', icon: '⊟' },
 ];
 
 const settingsItems = [

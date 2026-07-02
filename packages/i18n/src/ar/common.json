@@ -397,5 +397,145 @@
     "company_name_min": "يجب أن يتكون اسم الشركة من حرفين على الأقل",
     "first_name_required": "الاسم الأول مطلوب",
     "last_name_required": "اسم العائلة مطلوب"
+  },
+  "boq": {
+    "title": "جدول الكميات",
+    "description": "إدارة كميات المشروع والتغييرات",
+    "section": "القسم",
+    "code": "الكود",
+    "unit": "الوحدة",
+    "quantity": "الكمية",
+    "unitRate": "سعر الوحدة",
+    "total": "الإجمالي",
+    "status": {
+      "approved": "معتمد",
+      "revised": "منقح",
+      "pending": "قيد الانتظار"
+    },
+    "variation": {
+      "title": "تغيير",
+      "create": "إضافة تغيير",
+      "deltaQty": "كمية الفرق",
+      "deltaRate": "سعر الفرق",
+      "reason": "السبب",
+      "submit": "تقديم للموافقة",
+      "approve": "موافقة",
+      "reject": "رفض"
+    },
+    "actions": {
+      "addItem": "إضافة بند",
+      "addSection": "إضافة قسم",
+      "edit": "تعديل",
+      "delete": "حذف"
+    },
+    "empty": "لم يتم العثور على بنود جدول الكميات"
+  },
+  "materials": {
+    "title": "المواد",
+    "description": "تتبع استهلاك المواد والمخزون",
+    "category": "التصنيف",
+    "stock": "المخزون",
+    "transaction": "حركة",
+    "unit": "الوحدة",
+    "quantity": "الكمية",
+    "minStock": "الحد الأدنى للمخزون",
+    "in": "وارد",
+    "out": "منصرف",
+    "adjustment": "تسوية",
+    "return": "مرتجع",
+    "actions": {
+      "addMaterial": "إضافة مادة",
+      "addTransaction": "إضافة حركة",
+      "edit": "تعديل",
+      "delete": "حذف"
+    },
+    "empty": "لم يتم العثور على مواد",
+    "lowStock": "مخزون منخفض"
+  },
+  "equipment": {
+    "title": "المعدات والآلات",
+    "description": "إدارة المعدات والتعيينات والصيانة",
+    "type": "النوع",
+    "model": "الموديل",
+    "serialNo": "الرقم التسلسلي",
+    "plateNo": "رقم اللوحة",
+    "status": {
+      "available": "متاح",
+      "onSite": "في الموقع",
+      "maintenance": "صيانة",
+      "retired": "متقاعد"
+    },
+    "assignment": "تعيين",
+    "maintenance": "صيانة",
+    "usageLog": "سجل الاستخدام",
+    "hours": "الساعات",
+    "fuelUsed": "الوقود المستخدم",
+    "meterReading": "قراءة العداد",
+    "actions": {
+      "addEquipment": "إضافة معدة",
+      "assign": "تعيين لمشروع",
+      "logMaintenance": "تسجيل صيانة",
+      "logUsage": "تسجيل استخدام",
+      "edit": "تعديل",
+      "delete": "حذف"
+    },
+    "empty": "لم يتم العثور على معدات"
+  },
+  "concrete": {
+    "title": "صب الخرسانة",
+    "description": "تسجيل صبات الخرسانة وعينات الاختبار",
+    "pour": "سجل الصب",
+    "grade": "الدرجة",
+    "volume": "الحجم (م³)",
+    "slump": "الهبوط (مم)",
+    "supplier": "المورد",
+    "truckCount": "عدد الشاحنات",
+    "pumpUsed": "مضخة مستخدمة",
+    "testSample": "عينة اختبار",
+    "testAgeDays": "العمر (أيام)",
+    "result": "النتيجة (ميجا باسكال)",
+    "passed": "ناجح",
+    "laboratory": "المختبر",
+    "certificate": "الشهادة",
+    "actions": {
+      "recordPour": "تسجيل صبة",
+      "addSample": "إضافة عينة اختبار",
+      "edit": "تعديل",
+      "delete": "حذف"
+    },
+    "empty": "لم يتم العثور على سجلات صب"
+  },
+  "drawings": {
+    "title": "مراجعات المخططات",
+    "description": "إدارة المخططات والمراجعات",
+    "discipline": "التخصص",
+    "number": "رقم المخطط",
+    "revision": "المراجعة",
+    "fileUrl": "رابط الملف",
+    "status": {
+      "draft": "مسودة",
+      "issued": "صادر للبناء",
+      "revised": "منقح",
+      "superseded": "مستبدل",
+      "approved": "معتمد"
+    },
+    "actions": {
+      "addDrawing": "إضافة مخطط",
+      "uploadRevision": "رفع مراجعة",
+      "approve": "موافقة",
+      "reject": "رفض",
+      "edit": "تعديل",
+      "delete": "حذف"
+    },
+    "empty": "لم يتم العثور على مخططات"
+  },
+  "aiReports": {
+    "title": "تقرير التقدم بالذكاء الاصطناعي",
+    "generate": "إنشاء تقرير بالذكاء الاصطناعي",
+    "generating": "جارٍ الإنشاء...",
+    "startDate": "تاريخ البداية",
+    "endDate": "تاريخ النهاية",
+    "success": "تم إنشاء التقرير بنجاح",
+    "error": "فشل إنشاء التقرير"
   }
 }
