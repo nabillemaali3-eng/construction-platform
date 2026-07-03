@@ -163,6 +163,9 @@ importers:
       '@tanstack/react-query':
         specifier: ^5.75.5
         version: 5.101.2(react@19.2.7)
+      import-in-the-middle:
+        specifier: ^3.2.0
+        version: 3.2.0
       jspdf:
         specifier: ^4.2.1
         version: 4.2.1
@@ -178,6 +181,9 @@ importers:
       react-dom:
         specifier: ^19.1.0
         version: 19.2.7(react@19.2.7)
+      require-in-the-middle:
+        specifier: ^8.0.1
+        version: 8.0.1
       stripe:
         specifier: ^22.3.0
         version: 22.3.0(@types/node@20.19.43)
